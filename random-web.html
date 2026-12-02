@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Mr. Boyfriend 💙</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            fredoka: ['Fredoka', 'sans-serif'],
+            quicksand: ['Quicksand', 'sans-serif'],
+          },
+          colors: {
+            skyPastel: {
+              50: '#F4FAFF',
+              100: '#E6F4FF',
+              200: '#CBE8FF',
+              300: '#A3D5FF',
+              400: '#72BCFF',
+              500: '#479EF8',
+              600: '#2B7DE0',
+              700: '#2162B8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Base & Animations */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #E8F6FF 0%, #D4EEFF 45%, #EAF7FF 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #1E4976;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 20px 45px -12px rgba(71, 158, 248, 0.22),
+        0 4px 16px -4px rgba(114, 188, 255, 0.15),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Cute Bouncy Button */
+    .btn-cute {
+      background: linear-gradient(180deg, #63B5FF 0%, #3E96F4 100%);
+      box-shadow:
+        0 6px 0 #2374CE,
+        0 12px 20px -4px rgba(62, 150, 244, 0.4);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-cute:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+      box-shadow:
+        0 8px 0 #2374CE,
+        0 16px 24px -4px rgba(62, 150, 244, 0.45);
+    }
+
+    .btn-cute:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #2374CE,
+        0 6px 12px -2px rgba(62, 150, 244, 0.35);
+    }
+
+    .btn-soft {
+      background: #FFFFFF;
+      border: 2px solid #BCE0FF;
+      color: #2B7DE0;
+      box-shadow: 0 4px 0 #CBE8FF;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-soft:hover {
+      background: #F4FAFF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #CBE8FF;
+    }
+
+    .btn-soft:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #CBE8FF;
+    }
+
+    /* Floating Background Clouds */
+    @keyframes floatCloudSlow {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(18px) translateY(-8px); }
+    }
+
+    @keyframes floatCloudReverse {
+      0%, 100% { transform: translateX(0px) translateY(0px); }
+      50% { transform: translateX(-18px) translateY(6px); }
+    }
+
+    .cloud-float-1 { animation: floatCloudSlow 8s ease-in-out infinite; }
+    .cloud-float-2 { animation: floatCloudReverse 10s ease-in-out infinite; }
+
+    /* SVG Character Animations */
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      75% { transform: rotate(12deg); }
+    }
+
+    @keyframes giftShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(-5deg) scale(1.02); }
+      30% { transform: rotate(5deg) scale(1.02); }
+      45% { transform: rotate(-4deg) scale(1.01); }
+      60% { transform: rotate(4deg) scale(1.01); }
+      75% { transform: rotate(0deg) scale(1); }
+    }
+
+    @keyframes giftLidOpen {
+      0% { transform: translateY(0) rotate(0deg); }
+      40% { transform: translateY(-26px) rotate(-12deg); }
+      100% { transform: translateY(-34px) rotate(-18deg); opacity: 0.9; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    @keyframes sirenFlash {
+      0%, 100% { fill: #FF758F; filter: drop-shadow(0 0 6px rgba(255, 117, 143, 0.7)); }
+      50% { fill: #63B5FF; filter: drop-shadow(0 0 8px rgba(99, 181, 255, 0.8)); }
+    }
+
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+
+    @keyframes swingPendulum {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+
+    .anim-bob { animation: gentleBob 3.2s ease-in-out infinite; }
+    .anim-wave { transform-origin: 145px 125px; animation: waveArm 1.8s ease-in-out infinite; }
+    .anim-gift { transform-origin: center bottom; animation: giftShake 2.4s ease-in-out infinite; }
+    .anim-lid-open { animation: giftLidOpen 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .anim-pulse { transform-origin: center; animation: pulseGlow 2.2s ease-in-out infinite; }
+    .anim-siren { animation: sirenFlash 1.2s ease-in-out infinite; }
+    .anim-blink { transform-origin: center; animation: blinkEyes 4s infinite; }
+    .anim-swing { transform-origin: top center; animation: swingPendulum 3s ease-in-out infinite; }
+
+    /* Page Transition */
+    @keyframes pageEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .page-enter {
+      animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Floating Heart Particle */
+    @keyframes floatUpParticle {
+      0% {
+        transform: translateY(0) scale(0.6) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-160px) scale(1.25) rotate(22deg);
+        opacity: 0;
+      }
+    }
+
+    .heart-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatUpParticle 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Confetti Rain */
+    @keyframes rainFall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+
+    .rain-item {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 50;
+      animation: rainFall linear forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E6F4FF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93CEFF;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-between min-h-screen px-4 py-5 sm:py-8 selection:bg-skyPastel-200 selection:text-skyPastel-700">
+
+  <!-- Decorative Pastel Background Elements -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <!-- Soft Glowing Orbs -->
+    <div class="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-white/60 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-skyPastel-300/35 blur-3xl"></div>
+    <div class="absolute -bottom-24 left-1/4 w-96 h-96 rounded-full bg-white/70 blur-3xl"></div>
+
+    <!-- Cute SVG Clouds -->
+    <svg class="absolute top-8 left-4 sm:left-14 w-28 sm:w-40 text-white/80 cloud-float-1" viewBox="0 0 200 100" fill="currentColor">
+      <path d="M45 80h110a30 30 0 0 0 5-59.6A45 45 0 0 0 73 15a35 35 0 0 0-28 65z"/>
+    </svg>
+    <svg class="absolute top-24 right-4 sm:right-16 w-24 sm:w-36 text-white/75 cloud-float-2" viewBox="0 0 200 100" fill="currentColor">
+      <path d="M45 80h110a30 30 0 0 0 5-59.6A45 45 0 0 0 73 15a35 35 0 0 0-28 65z"/>
+    </svg>
+    <svg class="absolute bottom-14 left-6 sm:left-20 w-32 sm:w-44 text-white/70 cloud-float-2" viewBox="0 0 200 100" fill="currentColor">
+      <path d="M45 80h110a30 30 0 0 0 5-59.6A45 45 0 0 0 73 15a35 35 0 0 0-28 65z"/>
+    </svg>
+    <svg class="absolute bottom-24 right-8 sm:right-24 w-24 sm:w-32 text-white/80 cloud-float-1" viewBox="0 0 200 100" fill="currentColor">
+      <path d="M45 80h110a30 30 0 0 0 5-59.6A45 45 0 0 0 73 15a35 35 0 0 0-28 65z"/>
+    </svg>
+
+    <!-- Sparkle Stars -->
+    <svg class="absolute top-1/4 left-8 sm:left-24 w-6 h-6 text-skyPastel-400/60 anim-pulse" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+    </svg>
+    <svg class="absolute bottom-1/3 right-10 sm:right-28 w-5 h-5 text-skyPastel-500/50 anim-pulse" style="animation-delay: 0.8s;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+    </svg>
+  </div>
+
+  <!-- Top Navigation & Progress Header -->
+  <header class="relative z-10 w-full max-w-lg flex items-center justify-between gap-3 mb-4">
+    <!-- Back Button -->
+    <button
+      id="backBtn"
+      onclick="prevPage()"
+      class="btn-soft px-3.5 py-2 rounded-2xl text-sm font-bold flex items-center gap-1 opacity-0 pointer-events-none transition-opacity"
+      aria-label="Previous Page"
+    >
+      <span>←</span>
+      <span class="hidden sm:inline">Back</span>
+    </button>
+
+    <!-- Cute Cloud/Heart Progress Dots -->
+    <div class="flex items-center gap-1.5 sm:gap-2 bg-white/80 backdrop-blur-md px-3.5 py-2 rounded-full border border-white shadow-sm" id="progressDots" aria-label="Page Progress">
+      <!-- Dots injected by JS -->
+    </div>
+
+    <!-- Sound Toggle Button -->
+    <button
+      id="soundBtn"
+      onclick="toggleSound()"
+      class="btn-soft p-2.5 rounded-2xl text-sm font-bold flex items-center justify-center"
+      title="Toggle Cute Sound Effects"
+      aria-label="Toggle Sound"
+    >
+      <span id="soundIcon">🔊</span>
+    </button>
+  </header>
+
+  <!-- Main Card Container -->
+  <main class="relative z-10 w-full max-w-lg my-auto">
+    <div id="cardContainer" class="glass-card rounded-[2rem] p-6 sm:p-9 text-center relative overflow-hidden">
+      <!-- Dynamic Content Injected Here -->
+    </div>
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="relative z-10 mt-5 text-center text-xs sm:text-sm font-semibold text-skyPastel-600/80">
+    made with 100% unnecessary effort &amp; blue hearts 💙
+  </footer>
+
+  <!-- Custom Toast Notification (Replaces alert) -->
+  <div
+    id="cuteToast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-white/95 border-2 border-skyPastel-300 text-skyPastel-700 px-5 py-3 rounded-2xl shadow-lg font-bold text-sm sm:text-base flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-6 pointer-events-none"
+  >
+    <span id="toastEmoji">💙</span>
+    <span id="toastMessage">Message here</span>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. PURE WEB AUDIO API CUTE SOUND EFFECTS
+    // ==========================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playPopSound(freq = 520, type = 'sine', duration = 0.12) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.45, audioCtx.currentTime + duration);
+
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    function playSparkleChord() {
+      if (!soundEnabled) return;
+      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+      notes.forEach((note, idx) => {
+        setTimeout(() => playPopSound(note, 'triangle', 0.22), idx * 65);
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) {
+        playPopSound(600);
+        showToast('Cute sounds ON!', '🎵');
+      } else {
+        showToast('Sounds muted', '🤫');
+      }
+    }
+
+    // ==========================================
+    // 2. VISUAL PARTICLES & TOAST HELPERS
+    // ==========================================
+    let toastTimeout = null;
+    function showToast(msg, emoji = '💙') {
+      const toast = document.getElementById('cuteToast');
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastEmoji').textContent = emoji;
+
+      toast.classList.remove('opacity-0', 'translate-y-6');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-6');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function spawnFloatingHearts(x, y, count = 7) {
+      const icons = ['💙', '🩵', '✨', '☁️', '🤍'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'heart-particle text-xl sm:text-2xl select-none';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+
+        const offsetX = (Math.random() - 0.5) * 90;
+        const offsetY = (Math.random() - 0.5) * 40;
+        el.style.left = `${(x || window.innerWidth / 2) + offsetX}px`;
+        el.style.top = `${(y || window.innerHeight / 2) + offsetY}px`;
+        el.style.animationDuration = `${1.1 + Math.random() * 0.7}s`;
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1900);
+      }
+    }
+
+    function triggerBlueLoveRain() {
+      playSparkleChord();
+      const items = ['💙', '🩵', '✨', '🫧', '☁️', '🤍', '💎'];
+      for (let i = 0; i < 32; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'rain-item text-2xl sm:text-3xl select-none';
+          el.textContent = items[Math.floor(Math.random() * items.length)];
+          el.style.left = `${Math.random() * 96}vw`;
+          el.style.animationDuration = `${2.2 + Math.random() * 2}s`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 4300);
+        }, i * 55);
+      }
+    }
+
+    // ==========================================
+    // 3. CUSTOM SVG CODE ART FOR EACH PAGE
+    // ==========================================
+    const customArts = {
+      // Page 01: Cute Pastel Blue Bear waving & holding a love letter
+      1: `
+        <svg class="w-44 h-44 sm:w-48 sm:h-48 mx-auto anim-bob" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft Shadow -->
+          <ellipse cx="110" cy="184" rx="54" ry="10" fill="#BCE0FF" opacity="0.6"/>
+          <!-- Floating Hearts -->
+          <path class="anim-pulse" d="M42 52C42 46 34 43 30 48C26 43 18 46 18 52C18 60 30 67 30 67C30 67 42 60 42 52Z" fill="#72BCFF"/>
+          <path class="anim-pulse" style="animation-delay: 0.7s;" d="M196 42C196 37 190 35 187 39C184 35 178 37 178 42C178 48 187 53 187 53C187 53 196 48 196 42Z" fill="#A3D5FF"/>
+          <!-- Bear Ears -->
+          <circle cx="72" cy="56" r="18" fill="#89C7FF" stroke="#3E96F4" stroke-width="3.5"/>
+          <circle cx="72" cy="56" r="9" fill="#E6F4FF"/>
+          <circle cx="148" cy="56" r="18" fill="#89C7FF" stroke="#3E96F4" stroke-width="3.5"/>
+          <circle cx="148" cy="56" r="9" fill="#E6F4FF"/>
+          <!-- Waving Right Arm -->
+          <g class="anim-wave">
+            <rect x="145" y="102" width="38" height="22" rx="11" transform="rotate(-28 145 102)" fill="#89C7FF" stroke="#3E96F4" stroke-width="3.5"/>
+          </g>
+          <!-- Bear Body -->
+          <path d="M68 128C68 106 86 94 110 94C134 94 152 106 152 128V166C152 175 144 180 134 180H86C76 180 68 175 68 166V128Z" fill="#A3D5FF" stroke="#3E96F4" stroke-width="3.5"/>
+          <!-- Bear Head -->
+          <rect x="62" y="48" width="96" height="76" rx="38" fill="#A3D5FF" stroke="#3E96F4" stroke-width="3.5"/>
+          <!-- Muzzle -->
+          <ellipse cx="110" cy="96" rx="22" ry="16" fill="#FFFFFF"/>
+          <!-- Eyes -->
+          <g class="anim-blink">
+            <circle cx="88" cy="82" r="5" fill="#1E4976"/>
+            <circle cx="86.5" cy="80.5" r="1.8" fill="#FFFFFF"/>
+            <circle cx="132" cy="82" r="5" fill="#1E4976"/>
+            <circle cx="130.5" cy="80.5" r="1.8" fill="#FFFFFF"/>
+          </g>
+          <!-- Blush -->
+          <ellipse cx="77" cy="92" rx="7" ry="4" fill="#FF9EB5" opacity="0.65"/>
+          <ellipse cx="143" cy="92" rx="7" ry="4" fill="#FF9EB5" opacity="0.65"/>
+          <!-- Nose & Smile -->
+          <ellipse cx="110" cy="91" rx="5.5" ry="4" fill="#2B7DE0"/>
+          <path d="M103 99C106 103 114 103 117 99" stroke="#1E4976" stroke-width="2.8" stroke-linecap="round"/>
+          <!-- Cute Love Letter Held in Front -->
+          <g transform="translate(76, 124)">
+            <rect x="0" y="0" width="68" height="44" rx="8" fill="#FFFFFF" stroke="#3E96F4" stroke-width="3"/>
+            <path d="M3 4L34 26L65 4" stroke="#72BCFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M34 21C34 17.5 29.5 16 27.5 18.8C25.5 16 21 17.5 21 21C21 25.5 27.5 29.5 27.5 29.5C27.5 29.5 34 25.5 34 21Z" transform="translate(6.5, 1)" fill="#479EF8"/>
+          </g>
+          <!-- Left Paw holding letter -->
+          <circle cx="75" cy="144" r="11" fill="#89C7FF" stroke="#3E96F4" stroke-width="3.2"/>
+        </svg>
+      `,
+
+      // Page 02: Wiggling Mystery Blue Gift Box
+      2: `
+        <svg class="w-44 h-44 sm:w-48 sm:h-48 mx-auto" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="182" rx="58" ry="10" fill="#BCE0FF" opacity="0.65"/>
+          <!-- Floating Question Marks -->
+          <text x="42" y="64" fill="#479EF8" font-family="Fredoka, sans-serif" font-weight="700" font-size="26" class="anim-bob">?</text>
+          <text x="164" y="56" fill="#72BCFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" class="anim-bob" style="animation-delay: 0.6s;">?</text>
+          <text x="172" y="102" fill="#479EF8" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" class="anim-bob" style="animation-delay: 1.1s;">?</text>
+
+          <!-- Gift Box Group -->
+          <g id="giftBoxGroup" class="anim-gift">
+            <!-- Box Base -->
+            <rect x="62" y="96" width="96" height="80" rx="14" fill="#A3D5FF" stroke="#3E96F4" stroke-width="3.5"/>
+            <!-- Vertical Ribbon -->
+            <rect x="100" y="96" width="20" height="80" fill="#FFFFFF" stroke="#3E96F4" stroke-width="3"/>
+            <!-- Cute Eyes on Box -->
+            <circle cx="84" cy="138" r="4" fill="#1E4976"/>
+            <circle cx="136" cy="138" r="4" fill="#1E4976"/>
+            <path d="M105 144Q110 149 115 144" stroke="#1E4976" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Gift Lid -->
+            <g id="giftLid">
+              <!-- Bow Loops -->
+              <path d="M110 74C92 50 68 58 76 74C82 84 102 78 110 74Z" fill="#72BCFF" stroke="#3E96F4" stroke-width="3.2"/>
+              <path d="M110 74C128 50 152 58 144 74C138 84 118 78 110 74Z" fill="#72BCFF" stroke="#3E96F4" stroke-width="3.2"/>
+              <!-- Lid Rect -->
+              <rect x="54" y="74" width="112" height="24" rx="10" fill="#89C7FF" stroke="#3E96F4" stroke-width="3.5"/>
+              <rect x="98" y="74" width="24" height="24" fill="#FFFFFF" stroke="#3E96F4" stroke-width="3"/>
+              <!-- Bow Center Knot -->
+              <circle cx="110" cy="74" r="9" fill="#479EF8" stroke="#2B7DE0" stroke-width="3"/>
+            </g>
+          </g>
+        </svg>
+      `,
+
+      // Page 03: Cute Blue Clipboard / Checklist Bunny-Cloud
+      3: `
+        <svg class="w-40 h-40 sm:w-44 sm:h-44 mx-auto anim-bob" viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="178" rx="52" ry="9" fill="#BCE0FF" opacity="0.6"/>
+          <!-- Clipboard Board -->
+          <rect x="58" y="34" width="104" height="136" rx="18" fill="#A3D5FF" stroke="#3E96F4" stroke-width="3.5"/>
+          <!-- Paper -->
+          <rect x="68" y="46" width="84" height="114" rx="12" fill="#FFFFFF"/>
+          <!-- Top Clip -->
+          <rect x="86" y="24" width="48" height="20" rx="8" fill="#479EF8" stroke="#2B7DE0" stroke-width="3"/>
+          <circle cx="110" cy="34" r="4" fill="#FFFFFF"/>
+          <!-- Checklist Lines & Hearts -->
+          <circle cx="84" cy="70" r="6" fill="#72BCFF"/>
+          <path d="M81 70L83.5 72.5L88 67.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="97" y="66" width="42" height="8" rx="4" fill="#CBE8FF"/>
+
+          <circle cx="84" cy="96" r="6" fill="#72BCFF"/>
+          <path d="M81 96L83.5 98.5L88 93.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="97" y="92" width="36" height="8" rx="4" fill="#CBE8FF"/>
+
+          <circle cx="84" cy="122" r="6" fill="#479EF8"/>
+          <path d="M81 122L83.5 124.5L88 119.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="97" y="118" width="44" height="8" rx="4" fill="#A3D5FF"/>
+
+          <!-- Cute Mini Face at Bottom of Paper -->
+          <circle cx="98" cy="143" r="3" fill="#1E4976"/>
+          <circle cx="122" cy="143" r="3" fill="#1E4976"/>
+          <path d="M106 146Q110 150 114 146" stroke="#1E4976" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Sparkles -->
+          <path class="anim-pulse" d="M178 48L181 56L189 59L181 62L178 70L175 62L167 59L175 56L178 48Z" fill="#479EF8"/>
+          <path class="anim-pulse" style="animation-delay:0.6s" d="M40 112L42 118L48 120L42 122L40 128L38 122L32 120L38 118L40 112Z" fill="#72BCFF"/>
+        </svg>
+      `,
+
+      // Page 04: Cute Detective Girlfriend with Hat, Magnifying Glass & Siren
+      4: `
+        <svg class="w-44 h-44 sm:w-48 sm:h-48 mx-auto anim-bob" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="184" rx="54" ry="9" fill="#BCE0FF" opacity="0.6"/>
+          <!-- Cute Blinking Alert Siren -->
+          <g transform="translate(158, 28)">
+            <rect x="4" y="22" width="24" height="8" rx="4" fill="#3E96F4"/>
+            <path class="anim-siren" d="M8 22V14C8 9.5 11.5 6 16 6C20.5 6 24 9.5 24 14V22H8Z"/>
+            <line x1="16" y1="0" x2="16" y2="3" stroke="#3E96F4" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="2" y1="6" x2="5" y2="8" stroke="#3E96F4" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="30" y1="6" x2="27" y2="8" stroke="#3E96F4" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Detective Character Body -->
+          <path d="M72 132C72 112 88 102 110 102C132 102 148 112 148 132V172H72V132Z" fill="#89C7FF" stroke="#3E96F4" stroke-width="3.5"/>
+          <!-- Collar -->
+          <path d="M96 104L110 122L124 104" fill="#FFFFFF" stroke="#3E96F4" stroke-width="2.5"/>
+
+          <!-- Head -->
+          <circle cx="110" cy="76" r="34" fill="#FFF7F2" stroke="#3E96F4" stroke-width="3.5"/>
+          <!-- Hair -->
+          <path d="M76 74C76 50 92 40 110 40C128 40 144 50 144 74C144 64 134 56 122 56C112 56 104 62 94 62C84 62 76 68 76 74Z" fill="#4B7BB5"/>
+          <!-- Detective Cap -->
+          <path d="M78 48C82 30 138 30 142 48H78Z" fill="#479EF8" stroke="#2B7DE0" stroke-width="3"/>
+          <path d="M72 48H154C154 53 144 55 110 55C76 55 72 53 72 48Z" fill="#2B7DE0"/>
+
+          <!-- Serious-Cute Squinting Eyes -->
+          <line x1="91" y1="73" x2="103" y2="75" stroke="#1E4976" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="97" cy="79" r="3.5" fill="#1E4976"/>
+          <line x1="129" y1="73" x2="117" y2="75" stroke="#1E4976" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="123" cy="79" r="3.5" fill="#1E4976"/>
+          <!-- Cute Pout Mouth -->
+          <path d="M106 91Q110 88 114 91" stroke="#1E4976" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Magnifying Glass -->
+          <g transform="translate(46, 94) rotate(-18)">
+            <rect x="18" y="42" width="10" height="28" rx="5" fill="#2B7DE0"/>
+            <circle cx="23" cy="23" r="21" fill="#E6F4FF" fill-opacity="0.85" stroke="#3E96F4" stroke-width="4.5"/>
+            <path d="M14 14C17 10 23 9 28 11" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+      `,
+
+      // Page 05: Cute Cat Holding Quiz Board with Sparkly Eyes
+      5: `
+        <svg class="w-44 h-44 sm:w-48 sm:h-48 mx-auto anim-bob" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="184" rx="54" ry="9" fill="#BCE0FF" opacity="0.6"/>
+          <!-- Cat Ears -->
+          <path d="M68 68L62 32L94 52Z" fill="#A3D5FF" stroke="#3E96F4" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M71 62L67 40L88 53Z" fill="#FFFFFF"/>
+          <path d="M152 68L158 32L126 52Z" fill="#A3D5FF" stroke="#3E96F4" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M149 62L153 40L132 53Z" fill="#FFFFFF"/>
+
+          <!-- Cat Head -->
+          <rect x="60" y="48" width="100" height="78" rx="38" fill="#A3D5FF" stroke="#3E96F4" stroke-width="3.5"/>
+          <!-- Sparkly Pleading Eyes -->
+          <circle cx="88" cy="82" r="9" fill="#1E4976"/>
+          <circle cx="85" cy="79" r="3.5" fill="#FFFFFF"/>
+          <circle cx="91" cy="85" r="1.8" fill="#FFFFFF"/>
+
+          <circle cx="132" cy="82" r="9" fill="#1E4976"/>
+          <circle cx="129" cy="79" r="3.5" fill="#FFFFFF"/>
+          <circle cx="135" cy="85" r="1.8" fill="#FFFFFF"/>
+
+          <!-- Blush -->
+          <ellipse cx="75" cy="94" rx="7" ry="4" fill="#FF9EB5" opacity="0.7"/>
+          <ellipse cx="145" cy="94" rx="7" ry="4" fill="#FF9EB5" opacity="0.7"/>
+
+          <!-- Cat Mouth -->
+          <path d="M103 95Q106.5 100 110 95Q113.5 100 117 95" stroke="#1E4976" stroke-width="2.6" stroke-linecap="round"/>
+
+          <!-- Quiz Sign Board -->
+          <rect x="66" y="118" width="88" height="54" rx="14" fill="#FFFFFF" stroke="#3E96F4" stroke-width="3.5"/>
+          <text x="110" y="152" text-anchor="middle" fill="#2B7DE0" font-family="Fredoka, sans-serif" font-weight="700" font-size="22">QUIZ! 💙</text>
+          <!-- Paws holding board -->
+          <circle cx="68" cy="144" r="10" fill="#89C7FF" stroke="#3E96F4" stroke-width="3"/>
+          <circle cx="152" cy="144" r="10" fill="#89C7FF" stroke="#3E96F4" stroke-width="3"/>
+        </svg>
+      `,
+
+      // Page 06: Cute Winged Star Trophy / Best Boyfriend Medal
+      6: `
+        <svg class="w-44 h-44 sm:w-48 sm:h-48 mx-auto anim-bob" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="184" rx="50" ry="9" fill="#BCE0FF" opacity="0.65"/>
+          <!-- Cute Angel Wings -->
+          <path d="M68 92C40 74 24 88 34 106C26 112 36 126 52 122C56 128 68 126 74 116" fill="#FFFFFF" stroke="#72BCFF" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M152 92C180 74 196 88 186 106C194 112 184 126 168 122C164 128 152 126 146 116" fill="#FFFFFF" stroke="#72BCFF" stroke-width="3" stroke-linejoin="round"/>
+
+          <!-- Trophy Base -->
+          <rect x="82" y="156" width="56" height="18" rx="7" fill="#479EF8" stroke="#2B7DE0" stroke-width="3"/>
+          <rect x="102" y="132" width="16" height="26" fill="#72BCFF" stroke="#2B7DE0" stroke-width="3"/>
+
+          <!-- Trophy Cup -->
+          <path d="M70 64H150V96C150 118 132 134 110 134C88 134 70 118 70 96V64Z" fill="#A3D5FF" stroke="#3E96F4" stroke-width="3.5"/>
+          <!-- Crown on Top -->
+          <path d="M90 54L96 38L110 48L124 38L130 54H90Z" fill="#FFD166" stroke="#F4A261" stroke-width="2.5" stroke-linejoin="round"/>
+
+          <!-- Cute Face on Trophy -->
+          <circle cx="95" cy="94" r="4" fill="#1E4976"/>
+          <circle cx="125" cy="94" r="4" fill="#1E4976"/>
+          <ellipse cx="86" cy="102" rx="5" ry="3" fill="#FF9EB5" opacity="0.7"/>
+          <ellipse cx="134" cy="102" rx="5" ry="3" fill="#FF9EB5" opacity="0.7"/>
+          <path d="M103 102Q110 109 117 102" stroke="#1E4976" stroke-width="2.8" stroke-linecap="round"/>
+
+          <!-- Sparkles -->
+          <path class="anim-pulse" d="M52 46L55 54L63 57L55 60L52 68L49 60L41 57L49 54L52 46Z" fill="#479EF8"/>
+          <path class="anim-pulse" style="animation-delay:0.5s" d="M168 46L171 54L179 57L171 60L168 68L165 60L157 57L165 54L168 46Z" fill="#479EF8"/>
+        </svg>
+      `,
+
+      // Page 07: Cute Blue Bear Holding a Glass of Water + Hearts
+      7: `
+        <svg class="w-44 h-44 sm:w-48 sm:h-48 mx-auto anim-bob" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="110" cy="184" rx="56" ry="9" fill="#BCE0FF" opacity="0.65"/>
+          <!-- Floating Hearts -->
+          <path class="anim-pulse" d="M46 46C46 40 38 37 34 42C30 37 22 40 22 46C22 54 34 61 34 61C34 61 46 54 46 46Z" fill="#479EF8"/>
+          <path class="anim-pulse" style="animation-delay:0.5s" d="M196 48C196 42 188 39 184 44C180 39 172 42 172 48C172 56 184 63 184 63C184 63 196 56 196 48Z" fill="#72BCFF"/>
+          <path class="anim-pulse" style="animation-delay:1s" d="M118 22C118 17 112 15 109 19C106 15 100 17 100 22C100 28 109 33 109 33C109 33 118 28 118 22Z" fill="#479EF8"/>
+
+          <!-- Bear Ears -->
+          <circle cx="74" cy="58" r="17" fill="#89C7FF" stroke="#3E96F4" stroke-width="3.5"/>
+          <circle cx="146" cy="58" r="17" fill="#89C7FF" stroke="#3E96F4" stroke-width="3.5"/>
+
+          <!-- Body -->
+          <path d="M68 126C68 106 86 94 110 94C134 94 152 106 152 126V168C152 175 145 180 136 180H84C75 180 68 175 68 168V126Z" fill="#A3D5FF" stroke="#3E96F4" stroke-width="3.5"/>
+
+          <!-- Head -->
+          <rect x="64" y="50" width="92" height="72" rx="36" fill="#A3D5FF" stroke="#3E96F4" stroke-width="3.5"/>
+          <!-- Happy Closed Eyes (^ ^) -->
+          <path d="M82 82Q88 75 94 82" stroke="#1E4976" stroke-width="3" stroke-linecap="round"/>
+          <path d="M126 82Q132 75 138 82" stroke="#1E4976" stroke-width="3" stroke-linecap="round"/>
+          <!-- Blush -->
+          <ellipse cx="77" cy="90" rx="6.5" ry="3.8" fill="#FF9EB5" opacity="0.7"/>
+          <ellipse cx="143" cy="90" rx="6.5" ry="3.8" fill="#FF9EB5" opacity="0.7"/>
+          <!-- Smile -->
+          <path d="M103 94Q110 101 117 94" stroke="#1E4976" stroke-width="2.8" stroke-linecap="round"/>
+
+          <!-- Cute Glass of Water with Straw -->
+          <g transform="translate(88, 118)">
+            <!-- Straw -->
+            <path d="M30 8L38 -8L45 -6" stroke="#479EF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Glass -->
+            <path d="M6 8H38L34 50C33.5 53 31 55 28 55H16C13 55 10.5 53 10 50L6 8Z" fill="#FFFFFF" fill-opacity="0.9" stroke="#3E96F4" stroke-width="3"/>
+            <!-- Water Inside -->
+            <path d="M8 22H36L33.5 49C33 51 31 52 29 52H15C13 52 11 51 10.5 49L8 22Z" fill="#72BCFF"/>
+            <!-- Water Bubbles -->
+            <circle cx="17" cy="34" r="2.2" fill="#FFFFFF"/>
+            <circle cx="26" cy="41" r="1.8" fill="#FFFFFF"/>
+          </g>
+          <!-- Paws holding glass -->
+          <circle cx="86" cy="146" r="10" fill="#89C7FF" stroke="#3E96F4" stroke-width="3"/>
+          <circle cx="134" cy="146" r="10" fill="#89C7FF" stroke="#3E96F4" stroke-width="3"/>
+        </svg>
+      `
+    };
+
+    // ==========================================
+    // 4. PAGE STATE & EXACT TEXT RENDERING
+    // ==========================================
+    let currentPage = 1;
+    const totalPages = 7;
+    let quizAnswered = false;
+
+    const pointReactions = [
+      { emoji: '😜', text: 'Guilty as charged!' },
+      { emoji: '🕵️‍♀️', text: 'Where do you even go?!' },
+      { emoji: '✨', text: '10/10 entertainment!' },
+      { emoji: '👉👈', text: 'Hehehe my favorite hobby!' },
+      { emoji: '💙', text: 'Stuck with me forever!' }
+    ];
+
+    function renderProgressDots() {
+      const container = document.getElementById('progressDots');
+      let html = '';
+      for (let i = 1; i <= totalPages; i++) {
+        const isActive = i === currentPage;
+        const isPast = i < currentPage;
+        html += `
+          <button
+            onclick="goToPage(${i})"
+            class="transition-all duration-300 rounded-full ${
+              isActive
+                ? 'w-7 h-3 bg-skyPastel-500 shadow-sm'
+                : isPast
+                ? 'w-3 h-3 bg-skyPastel-400 hover:scale-125'
+                : 'w-3 h-3 bg-skyPastel-200 hover:bg-skyPastel-300'
+            }"
+            aria-label="Go to page ${i}"
+          ></button>
+        `;
+      }
+      container.innerHTML = html;
+
+      // Back button visibility
+      const backBtn = document.getElementById('backBtn');
+      if (currentPage > 1) {
+        backBtn.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        backBtn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    }
+
+    function renderPage(page) {
+      const card = document.getElementById('cardContainer');
+      renderProgressDots();
+
+      let content = '';
+
+      if (page === 1) {
+        content = `
+          <div class="page-enter">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-skyPastel-100 border border-skyPastel-300 text-skyPastel-600 font-bold text-xs sm:text-sm tracking-wide mb-3">
+              Page 01 - Welcome
+            </span>
+
+            <div class="my-1">${customArts[1]}</div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold text-skyPastel-700 tracking-tight mt-1 mb-4">
+              HELLOOO, MR. BOYFRIEND!
+            </h1>
+
+            <div class="space-y-3.5 text-sm sm:text-base font-semibold text-[#2A5885] leading-relaxed bg-white/65 rounded-2xl p-4 sm:p-5 border border-white">
+              <p>Well, well, well...<br>Look who's visiting my little website.</p>
+              <p>First of all, congratulations!<br>You have been selected to receive some unnecessary attention from me.</p>
+              <p>Anyway, welcome! Don't be shy, this website was made for you.</p>
+              <p class="text-skyPastel-600 font-bold">Now, click the button. Don't just stand there.</p>
+            </div>
+
+            <div class="mt-6">
+              <button onclick="handleNextWithHearts(event)" class="btn-cute w-full sm:w-auto px-8 py-3.5 rounded-2xl text-white font-display font-semibold text-lg tracking-wide cursor-pointer">
+                Click Me! ✨
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (page === 2) {
+        content = `
+          <div class="page-enter">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-skyPastel-100 border border-skyPastel-300 text-skyPastel-600 font-bold text-xs sm:text-sm tracking-wide mb-3">
+              Page 02 - A little surprise
+            </span>
+
+            <div class="my-1">${customArts[2]}</div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold text-skyPastel-700 tracking-tight mt-1 mb-4">
+              HEY, YOU!
+            </h1>
+
+            <div class="space-y-3.5 text-sm sm:text-base font-semibold text-[#2A5885] leading-relaxed bg-white/65 rounded-2xl p-4 sm:p-5 border border-white">
+              <p>I have something to show you.<br>But unfortunately, you have to click the button first.</p>
+              <p class="text-skyPastel-600 font-bold">No cheating!<br>I know you're curious.</p>
+            </div>
+
+            <div class="mt-6">
+              <button onclick="openSurpriseBox(event)" class="btn-cute w-full sm:w-auto px-8 py-3.5 rounded-2xl text-white font-display font-semibold text-lg tracking-wide cursor-pointer">
+                Open Surprise 🎁
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (page === 3) {
+        const points = [
+          "You can be a little annoying sometimes.",
+          "You disappear out of nowhere. Very suspicious.",
+          "You somehow make ordinary days more interesting.",
+          "You're my favorite person to bother.",
+          "And yes, I still like you. Unfortunately for you."
+        ];
+
+        const listHTML = points.map((text, idx) => `
+          <div
+            onclick="reactToPoint(event, ${idx})"
+            class="group flex items-start gap-3 text-left bg-white/80 hover:bg-white p-3.5 rounded-2xl border-2 border-skyPastel-100 hover:border-skyPastel-300 shadow-sm cursor-pointer transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99]"
+          >
+            <span class="flex-shrink-0 w-7 h-7 rounded-xl bg-skyPastel-500 text-white font-display font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+              ${idx + 1}
+            </span>
+            <p class="text-sm sm:text-[15px] font-semibold text-[#24527E] leading-snug pt-0.5">
+              ${text}
+            </p>
+          </div>
+        `).join('');
+
+        content = `
+          <div class="page-enter">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-skyPastel-100 border border-skyPastel-300 text-skyPastel-600 font-bold text-xs sm:text-sm tracking-wide mb-2">
+              Page 03 — A few things about you
+            </span>
+
+            <div class="my-1">${customArts[3]}</div>
+
+            <h1 class="text-xl sm:text-2xl font-bold text-skyPastel-700 tracking-tight mb-1">
+              A FEW THINGS ABOUT YOU.
+            </h1>
+            <p class="text-xs text-skyPastel-500 font-semibold mb-3">(tap each card for a reaction ✨)</p>
+
+            <div class="space-y-2.5">
+              ${listHTML}
+            </div>
+
+            <div class="mt-6">
+              <button onclick="handleNextWithHearts(event)" class="btn-cute w-full sm:w-auto px-8 py-3.5 rounded-2xl text-white font-display font-semibold text-lg tracking-wide cursor-pointer">
+                Next Page →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (page === 4) {
+        content = `
+          <div class="page-enter">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-skyPastel-100 border border-skyPastel-300 text-skyPastel-600 font-bold text-xs sm:text-sm tracking-wide mb-3">
+              Page 04 - ATTENTION PLEASE
+            </span>
+
+            <div class="my-1">${customArts[4]}</div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold text-skyPastel-700 tracking-tight mt-1 mb-4">
+              ATTENTION, PLEASE!
+            </h1>
+
+            <div class="space-y-3.5 text-sm sm:text-base font-semibold text-[#2A5885] leading-relaxed bg-white/75 rounded-2xl p-4 sm:p-5 border-2 border-skyPastel-200">
+              <p class="font-bold text-skyPastel-700">To my favorite boy:</p>
+              <p>Please stop disappearing without notice.<br>Your girlfriend is not a detective, you know?</p>
+              <p class="text-skyPastel-600">Thank you for your cooperation.<br>Have a nice day!</p>
+            </div>
+
+            <div class="mt-6">
+              <button onclick="handlePromiseClick(event)" class="btn-cute w-full sm:w-auto px-8 py-3.5 rounded-2xl text-white font-display font-semibold text-lg tracking-wide cursor-pointer">
+                I Promise! 🫡
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (page === 5) {
+        const options = [
+          { label: 'A. Me', reply: 'Correct answer! Good boy! 💙✨' },
+          { label: 'B. Obviously me', reply: '1000 IQ answer! So smart! 💙✨' },
+          { label: 'C. Still me', reply: 'The only right choice! Good boy! 💙✨' }
+        ];
+
+        const optionsHTML = options.map((opt, idx) => `
+          <button
+            onclick="selectQuizOption(event, '${opt.reply}')"
+            class="w-full text-left px-5 py-3.5 rounded-2xl bg-white hover:bg-skyPastel-50 border-2 border-skyPastel-200 hover:border-skyPastel-400 text-skyPastel-700 font-display font-semibold text-base sm:text-lg shadow-sm hover:shadow transition-all duration-200 flex items-center justify-between group cursor-pointer"
+          >
+            <span>${opt.label}</span>
+            <span class="text-skyPastel-400 group-hover:translate-x-1 transition-transform">💙</span>
+          </button>
+        `).join('');
+
+        content = `
+          <div class="page-enter">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-skyPastel-100 border border-skyPastel-300 text-skyPastel-600 font-bold text-xs sm:text-sm tracking-wide mb-2">
+              Page 05 - MINI QUESTION
+            </span>
+
+            <div class="my-1">${customArts[5]}</div>
+
+            <h1 class="text-xl sm:text-2xl font-bold text-skyPastel-700 tracking-tight mb-3">
+              LET'S SEE HOW WELL YOU KNOW ME!
+            </h1>
+
+            <div class="space-y-2 text-sm sm:text-base font-semibold text-[#2A5885] leading-relaxed bg-white/65 rounded-2xl p-4 border border-white mb-4">
+              <p>A little test for you.<br>Don't worry, there's no need to study.</p>
+              <p class="pt-1 font-bold text-skyPastel-700 text-base sm:text-lg">
+                Question 1:<br>Who's your favorite person?
+              </p>
+            </div>
+
+            <div class="space-y-2.5 mb-3">
+              ${optionsHTML}
+            </div>
+
+            <p class="text-xs sm:text-sm font-bold text-skyPastel-600 italic">
+              Choose wisely. Your future depends on it.
+            </p>
+          </div>
+        `;
+      } else if (page === 6) {
+        content = `
+          <div class="page-enter">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-skyPastel-100 border border-skyPastel-300 text-skyPastel-600 font-bold text-xs sm:text-sm tracking-wide mb-3">
+              Page 06 - LITTLE REMINDER
+            </span>
+
+            <div class="my-1">${customArts[6]}</div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold text-skyPastel-700 tracking-tight mt-1 mb-4">
+              Just so you know...
+            </h1>
+
+            <div class="space-y-4 text-sm sm:text-base font-semibold text-[#2A5885] leading-relaxed bg-white/70 rounded-2xl p-5 border border-white">
+              <p class="text-base sm:text-lg font-bold text-skyPastel-700">
+                You're doing a pretty good job at being my boyfriend.
+              </p>
+              <p>
+                Keep it up!<br>Don't get too proud, though.
+              </p>
+            </div>
+
+            <div class="mt-6">
+              <button onclick="handleNextWithHearts(event)" class="btn-cute w-full sm:w-auto px-8 py-3.5 rounded-2xl text-white font-display font-semibold text-lg tracking-wide cursor-pointer">
+                Final Page ✨
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (page === 7) {
+        content = `
+          <div class="page-enter">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-skyPastel-100 border border-skyPastel-300 text-skyPastel-600 font-bold text-xs sm:text-sm tracking-wide mb-2">
+              Page 07 - THE END
+            </span>
+
+            <div class="my-1">${customArts[7]}</div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold text-skyPastel-700 tracking-tight mb-3">
+              OKAY, THAT'S THE END!
+            </h1>
+
+            <div class="space-y-3 text-sm sm:text-base font-semibold text-[#2A5885] leading-relaxed bg-white/75 rounded-2xl p-4 sm:p-5 border border-white">
+              <p>You've officially reached the end of this very important website.</p>
+              <p>
+                Was it useful? Probably not.<br>
+                Was it necessary? Absolutely not.<br>
+                Did I make it anyway? <span class="font-bold text-skyPastel-600">YES.</span>
+              </p>
+              <p>Anyway, here's a little reminder:</p>
+              <div class="py-2 px-3 rounded-xl bg-skyPastel-100/80 border border-skyPastel-200 text-skyPastel-700 font-display font-bold text-lg sm:text-xl">
+                I love you, silly.<br>Ti amo! ♡
+              </div>
+              <p class="text-skyPastel-600 font-bold pt-1">
+                Now go drink some water. Byeee!
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button onclick="triggerBlueLoveRain()" class="btn-cute w-full sm:w-auto px-6 py-3.5 rounded-2xl text-white font-display font-semibold text-base sm:text-lg tracking-wide cursor-pointer">
+                Send Love 💙
+              </button>
+              <button onclick="replayAll()" class="btn-soft w-full sm:w-auto px-6 py-3.5 rounded-2xl font-display font-semibold text-base sm:text-lg tracking-wide cursor-pointer">
+                Replay from Start ↺
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      card.innerHTML = content;
+    }
+
+    // ==========================================
+    // 5. INTERACTION HANDLERS
+    // ==========================================
+    function goToPage(pageNum) {
+      if (pageNum < 1 || pageNum > totalPages) return;
+      playPopSound(540);
+      currentPage = pageNum;
+      renderPage(currentPage);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevPage() {
+      if (currentPage > 1) {
+        goToPage(currentPage - 1);
+      }
+    }
+
+    function handleNextWithHearts(e) {
+      playPopSound(620);
+      spawnFloatingHearts(e.clientX, e.clientY, 8);
+      setTimeout(() => {
+        goToPage(currentPage + 1);
+      }, 180);
+    }
+
+    function openSurpriseBox(e) {
+      playSparkleChord();
+      const lid = document.getElementById('giftLid');
+      const box = document.getElementById('giftBoxGroup');
+      if (box) box.classList.remove('anim-gift');
+      if (lid) lid.classList.add('anim-lid-open');
+
+      spawnFloatingHearts(e.clientX, e.clientY, 14);
+      showToast('Surprise unlocked! ✨', '🎁');
+
+      setTimeout(() => {
+        goToPage(3);
+      }, 650);
+    }
+
+    function reactToPoint(e, index) {
+      playPopSound(580 + index * 45);
+      const reaction = pointReactions[index];
+      spawnFloatingHearts(e.clientX, e.clientY, 5);
+      showToast(reaction.text, reaction.emoji);
+    }
+
+    function handlePromiseClick(e) {
+      playSparkleChord();
+      spawnFloatingHearts(e.clientX, e.clientY, 10);
+      showToast('Promise recorded! No disappearing! 🫡', '💙');
+      setTimeout(() => {
+        goToPage(5);
+      }, 500);
+    }
+
+    function selectQuizOption(e, replyText) {
+      playSparkleChord();
+      spawnFloatingHearts(e.clientX, e.clientY, 14);
+      showToast(replyText, '🥰');
+      setTimeout(() => {
+        goToPage(6);
+      }, 850);
+    }
+
+    function replayAll() {
+      playPopSound(500);
+      showToast('Back to the start! 💙', '☁️');
+      goToPage(1);
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPage(1);
+    });
+  </script>
+</body>
+</html>
